@@ -31,8 +31,16 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
+      # On failure, the end of the build log is attached as an error
+      # annotation so it shows on the run summary page.
       - name: Build site
-        run: bundle exec jekyll build --strict_front_matter
+        run: |
+          if ! bundle exec jekyll build --strict_front_matter --trace > build.log 2>&1; then
+            cat build.log
+            echo "::error title=Jekyll build failed::$(tail -n 40 build.log | sed -e 's/%/%25/g' -e 's///g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
+          cat build.log
         env:
           JEKYLL_ENV: production
 
