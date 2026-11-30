@@ -11,13 +11,20 @@ permalink: /projects/tea-growth/
 
 {% include figure.html style="photo" src="/images/projects/tea-growth/01_agrivoltaic_tea_site.jpg" alt="Rows of green tea bushes growing beneath a raised steel frame of semi-transparent solar panels, with trees and a cloudy sky behind." caption="Tea growing beneath semi-transparent solar panels at the study site in Hanthana, Sri Lanka." %}
 
-Tea is harvested every few weeks, yet how its young shoots grow between harvests is still mostly measured by hand. In this project, cameras photographed Ceylon tea bushes every hour for about a year at an **agrivoltaic** plantation, where solar panels and tea share the same land. Sensors alongside the cameras logged temperature, humidity and sunlight, and a deep-learning model turned the photos into measurements of shoot and canopy growth. The monitoring system and first results were published at IEEE ICIIS 2025; a journal extension on continuous growth modelling has been submitted.
+Tea is harvested every few weeks, yet how its young shoots grow between harvests is still mostly measured by hand. In this project, cameras photographed Ceylon tea bushes every hour for about a year at an **agrivoltaic** plantation, where solar panels and tea share the same land. Sensors alongside the cameras logged temperature, humidity and sunlight, and a deep-learning model turned the photos into measurements of shoot and canopy growth. The monitoring system and first results were published at IEEE ICIIS 2025. A journal extension, now under review, turns the photos into a continuous record of shoot growth; it revealed three distinct growth patterns and how they relate to harvesting and weather.
 
 <div class="stat-grid" markdown="0">
 <div class="stat"><span class="stat-value">~12 months</span><span class="stat-label">of continuous monitoring (2025–26)</span></div>
 <div class="stat"><span class="stat-value">15,000+</span><span class="stat-label">hourly camera photos</span></div>
 <div class="stat"><span class="stat-value">4</span><span class="stat-label">camera plots: 3 under solar panels, 1 in the open</span></div>
+<div class="stat"><span class="stat-value">760</span><span class="stat-label">hand-labelled images</span></div>
+<div class="stat"><span class="stat-value">315</span><span class="stat-label">growth cycles analysed</span></div>
+<div class="stat"><span class="stat-value">3</span><span class="stat-label">distinct growth types found</span></div>
 </div>
+
+## Project walkthrough
+
+{% include video.html src="/images/projects/tea-growth/project_walkthrough.mp4" poster="/images/projects/tea-growth/project_walkthrough_poster.jpg" label="Project walkthrough video recorded at the agrivoltaic tea site" caption="A walkthrough of the project at the agrivoltaic tea site: the plantation under the solar panels, the monitoring hardware, and the image-analysis and modelling pipeline." %}
 
 ## Why this project
 
@@ -61,13 +68,15 @@ The published monitoring system turns raw camera photos and sensor readings into
 3. **Measure.** From each result, simple growth indices are calculated: the share of the image covered by shoots (shoot area ratio) and by canopy (canopy area ratio). The sunlight readings give the daily light integral, the total light the plants receive each day.
 4. **Relate.** The growth indices are compared over time, between plots, and against light and temperature, including with unsupervised clustering.
 
-The journal extension, currently under review, builds a continuous model of growth over space and time from the same images. Its methods and findings will be shared after publication.
+The journal extension, currently under review, builds a continuous model of growth over space and time from the same images, splits the record into growth cycles between harvests, and compares their shapes. Its methods will be shared after publication; its main results are summarised below.
 
 ## From photos to shoots
 
 A “harvestable shoot” is the young bud and top leaves that pickers pluck. The detection model learned to pick these out from the surrounding mature leaves, even though they are small and similar in colour.
 
 {% include figure.html style="photo" src="/images/projects/tea-growth/03_harvestable_shoot_detection.jpg" alt="Three images: a close-up of a tea shoot outlined in red; a camera photo of tea bushes; the same photo with small shoot regions highlighted in bright green." caption="Left: a harvestable shoot, the young bud and top leaves that are plucked. Middle: a camera view. Right: the same view with the shoots found by the deep-learning model highlighted in green." %}
+
+{% include figure.html src="/images/projects/tea-growth/06_segmentation_model_comparison.png" alt="Dot chart comparing Dice scores of five models: U-Net 0.90, SegFormer 0.88, DeepLabV3 0.87, FPN 0.86, LinkNet 0.83." caption="Five image-segmentation models were trained on 760 hand-labelled images. U-Net detected harvestable shoots most accurately." %}
 
 ## Published results (IEEE ICIIS 2025)
 
@@ -80,6 +89,48 @@ The conference paper analysed four months of data:
 - **Good and poor conditions.** Unsupervised clustering (DBSCAN) of light, temperature and shoot area separated conditions with high shoot area from those with low shoot area.
 
 These are associations observed over a four-month period, not proof of cause and effect. Full details are in the [paper]({{ '/papers/epakanda2025computer.pdf' | relative_url }}).
+
+## Journal extension results (under review)
+
+The results below come from the journal manuscript, which is still under peer review.
+
+### Filling the gaps
+
+When the camera goes offline, or a frame is spoiled by glare, frame-by-frame detection has nothing reliable to work with. The continuous model fills those days with a plausible shoot map, and it keeps the shoot pattern consistent from one day to the next.
+
+{% include figure.html style="photo" src="/images/projects/tea-growth/07_gap_filling_before_after.jpg" alt="Grid of eight days. The top row shows camera photos with four grey “No photo” days in the middle; the middle row shows shoot detections only on photo days; the bottom row shows a shoot map for every day." caption="During a four-day camera outage, frame-by-frame detection has nothing to work with. The continuous model still produces a plausible shoot map for every day." %}
+
+{% include video.html loop=true src="/images/projects/tea-growth/timelapse_tea_shoot_growth.mp4" poster="/images/projects/tea-growth/timelapse_poster_frame.jpg" label="Animation of tea bushes changing day by day next to a black-and-green shoot map and a line chart that draws itself" caption="Four months of growth in one patch of tea: the daily photo, the shoots tracked by the model, and the growth record building up day by day." %}
+
+### Tracking growth over time
+
+Turning each day’s shoot map into a single number gives a growth record you can read at a glance. Shoot coverage builds up after each harvest, peaks, and then drops when the shoots are plucked or mature into ordinary leaves.
+
+{% include figure.html src="/images/projects/tea-growth/08_shoot_coverage_over_time.png" alt="Line chart from April to August 2025 of the share of the image covered by shoots, mostly between 1 and 4 percent, rising and falling between harvests, with daily dots scattered around the line." caption="Shoot coverage for one patch of tea. Orange dots come from individual photos; the blue line is the continuous, gap-filled estimate. Coverage builds up after each harvest (grey lines) and then falls." %}
+
+### What we found
+
+- **Filling the gaps matters.** Standard growth curves describe the continuous record far better than the raw frame-by-frame record. For the best-fitting curve, typical agreement between curve and data rose from 0.80 to 0.94 (on a scale where 1 is a perfect match).
+
+{% include figure.html src="/images/projects/tea-growth/09_growth_curve_fit_improvement.png" alt="Dot chart for four growth models showing median correlation rising from about 0.62–0.80 with frame-by-frame data to 0.81–0.94 with gap-filled data." caption="Growth curves fit the continuous record much better than the frame-by-frame record, for all four curve types tested." %}
+
+- **Three types of growth.** *Early & fast* (46% of cycles): shoots build up within about a week of harvest, then mature. *Delayed* (36%): a slow start; shoots build up late and peak roughly three weeks after harvest. *Low growth* (19%): little visible change in harvestable shoots.
+
+{% include figure.html src="/images/projects/tea-growth/10_three_growth_types.png" alt="Three small line charts of shoot coverage against days after harvest: one peaks after about a week, one rises late and peaks after about three and a half weeks, one stays low and flat." caption="The three growth types: early & fast, delayed, and low growth." %}
+
+{% include figure.html src="/images/projects/tea-growth/11_growth_type_map.png" alt="Scatter plot of 315 dots in three coloured groups: early & fast at upper left, delayed to the right, low growth at the bottom." caption="Each dot is one growth cycle, placed by the timing and size of its growth. The three types form distinct groups." %}
+
+- **The mix changes through the year.** In some harvest rounds almost nine in ten cycles were early & fast. In others, delayed growth dominated.
+
+{% include figure.html src="/images/projects/tea-growth/12_growth_types_through_the_year.png" alt="Twelve horizontal bars, one per harvest round, each split into blue, orange and green shares that vary strongly from round to round." caption="The share of each growth type in each harvest round, April 2025 to February 2026." %}
+
+- **Under the panels vs. in the open.** All three growth types appeared both under the solar panels and in the open field, in similar proportions. Location and cultivar did not clearly separate them.
+
+{% include figure.html src="/images/projects/tea-growth/13_growth_types_inside_vs_outside_panels.png" alt="Two horizontal bars: under solar panels 44% early & fast, 36% delayed, 19% low growth; open field 49%, 34%, 17%." caption="Growth types under the solar panels and in the open field occurred in similar proportions." %}
+
+- **Harvesting and weather.** How often a plot was harvested was the factor most closely linked to growth type. Frequent harvesting went with more early & fast cycles and fewer delayed ones. Low-growth cycles were more common in sunnier periods with higher evaporation, which may point to dry-weather stress. These are associations, not proof of cause and effect.
+
+{% include figure.html src="/images/projects/tea-growth/14_factors_linked_to_growth_types.png" alt="Grid of correlations between three growth types and seven factors. Harvest frequency is +0.52 for early & fast and −0.60 for delayed; sunshine and evaporation are +0.69 and +0.60 for low growth." caption="How strongly each growth type was associated with harvesting and weather. Red means more common when the factor is high; blue means less common." %}
 
 ## Why it matters
 
@@ -111,7 +162,7 @@ I worked on this project with Buwaneka Epakanda and Thevindu Samarasekera at the
 
 ### Tools & techniques
 
-Python · PyTorch · Image segmentation (U-Net) · Clustering (DBSCAN) · Label Studio · IP cameras with RTSP capture · ESP32 sensor modules · MQTT · Raspberry Pi · pandas · scikit-learn · matplotlib
+Python · PyTorch · Image segmentation (U-Net, SegFormer, DeepLabV3, FPN, LinkNet) · Growth-curve modelling · PCA and clustering (including DBSCAN) · Label Studio · IP cameras with RTSP capture · ESP32 sensor modules · MQTT · Raspberry Pi · pandas · scikit-learn · matplotlib
 
 ### Acknowledgements
 
