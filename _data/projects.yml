@@ -12,23 +12,23 @@
   title: "Watching Tea Grow"
   short: "Tea Growth"
   summary: >-
-    Hourly cameras, deep learning and growth curves follow Ceylon tea shoots
-    from one harvest to the next in an agrivoltaic plantation, where solar
-    panels and tea share the same land.
+    Hourly cameras, environmental sensors and deep learning follow the growth
+    of Ceylon tea in an agrivoltaic plantation, where solar panels and tea
+    share the same land.
   thumb: 01_agrivoltaic_tea_site.jpg
   status: "Paper at IEEE ICIIS 2025 · journal manuscript submitted"
   years: "2024–2026"
-  tags: [Computer vision, Agrivoltaics, Segmentation, Implicit neural representations]
+  tags: [Computer vision, Agrivoltaics, Segmentation, Plant phenotyping]
 
 - slug: nasa-inr
   featured: true
   title: "NASA-INR"
   short: "NASA-INR"
   summary: >-
-    A new activation function that helps small neural networks capture fine
-    image detail by breaking a hidden symmetry, reaching the quality of much
-    larger models at a fraction of the cost.
-  thumb: 01a_hero_banner_detail_zoom.jpg
+    Research into activation functions that help compact neural networks
+    represent fine image detail efficiently, for implicit neural
+    representations.
+  thumb: 02_what_is_an_INR.png
   status: "Paper under review"
   years: "2026"
   tags: [Implicit neural representations, Deep learning, Image restoration]
@@ -38,10 +38,10 @@
   title: "Foveated Vision"
   short: "Foveated Vision"
   summary: >-
-    Smart cameras that read only the pixels that matter: an always-on low-res
-    view plus 3 of 48 high-res tiles per frame, recovering 62% of the missing
-    detail while reading one-eighth of the pixels.
-  thumb: foveated_demo_poster.jpg
+    Smart cameras that read only the pixels that matter: an always-on
+    low-resolution view of the whole scene, with full resolution spent only
+    where it is most useful.
+  thumb: concept_illustration.svg
   status: "Ongoing research"
   years: "2026"
   tags: [Computational imaging, Efficient sensing, Video, Edge AI]
