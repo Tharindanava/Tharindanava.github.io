@@ -4,9 +4,11 @@
 # Each entry needs: slug, title, short (tab / menu label), summary, thumb
 #   slug     the page lives at /projects/<slug>/ (file: _pages/projects/<slug>.md)
 #   thumb    card image, relative to images/projects/<slug>/
-# Optional: status, years, tags
+# Optional: status, years, tags,
+#   featured: true   also show the card on the home page
 
 - slug: tea-growth
+  featured: true
   title: "Watching Tea Grow"
   short: "Tea Growth"
   summary: >-
@@ -19,6 +21,7 @@
   tags: [Computer vision, Agrivoltaics, Segmentation, Implicit neural representations]
 
 - slug: nasa-inr
+  featured: true
   title: "NASA-INR"
   short: "NASA-INR"
   summary: >-
@@ -31,6 +34,7 @@
   tags: [Implicit neural representations, Deep learning, Image restoration]
 
 - slug: foveated-vision
+  featured: true
   title: "Foveated Vision"
   short: "Foveated Vision"
   summary: >-
@@ -55,6 +59,7 @@
   tags: [Socio-hydrology, Simulation, Water resources]
 
 - slug: rss
+  featured: true
   title: "RSS: Rotation Source Separation"
   short: "Wearables & RSS"
   summary: >-

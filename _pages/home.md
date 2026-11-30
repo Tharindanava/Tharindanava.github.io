@@ -25,7 +25,7 @@ I am an electrical and electronic engineer from Sri Lanka, working where sensing
 ## Projects
 
 <div class="project-grid project-grid-compact" markdown="0">
-{% for p in site.data.projects limit:4 %}{% include project-card.html p=p %}{% endfor %}
+{% assign featured = site.data.projects | where: "featured", true %}{% for p in featured %}{% include project-card.html p=p %}{% endfor %}
 </div>
 
 <p><a href="{{ '/projects/' | relative_url }}">All projects &rarr;</a></p>
