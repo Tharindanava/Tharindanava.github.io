@@ -179,7 +179,9 @@
         }
       });
     }, {
-      threshold: 0.1,
+      // 0, not a fraction: on long pages (project pages) a fraction of the
+      // section can be taller than the screen, so it would never appear.
+      threshold: 0,
       rootMargin: '0px 0px -40px 0px'
     });
 

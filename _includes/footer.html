@@ -12,6 +12,7 @@
       <h2 class="footer-heading">Contact</h2>
       <p>
         {% if site.email %}<a href="mailto:{{ site.email }}">{% include icon.html name="envelope" %} {{ site.email }}</a><br>{% endif %}
+        {% if site.email_work %}<a href="mailto:{{ site.email_work }}">{% include icon.html name="envelope" %} {{ site.email_work }}</a><br>{% endif %}
         {% if site.links.linkedin and site.links.linkedin != "" %}<a href="{{ site.links.linkedin }}">{% include icon.html name="linkedin" %} LinkedIn</a><br>{% endif %}
         {% if site.links.github and site.links.github != "" %}<a href="{{ site.links.github }}">{% include icon.html name="github" %} GitHub</a><br>{% endif %}
       </p>

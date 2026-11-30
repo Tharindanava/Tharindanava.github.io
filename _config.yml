@@ -4,19 +4,20 @@
 name: "Tharinda Navarathne"
 title: "Engineer & Researcher"
 institution: "Farbe Technologies · University of Peradeniya"
-email:               # e.g. you@example.com -- leave empty to hide every email link
+email: thrindanava@gmail.com
+email_work: tharinda@farbetechnologies.ai   # optional second address (footer, About, sidebar)
 photo: profile.jpg   # place your photo in images/
 
 # ============================================================
 # STEP 2: Your Links (optional -- leave blank to hide an icon)
 # ============================================================
 links:
-  google_scholar: ""
+  google_scholar: "https://scholar.google.com/citations?user=Ka3VTUMAAAAJ"
   github: "https://github.com/Tharindanava"
   researchgate: ""
   orcid: ""
   twitter: ""
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/in/tharinda-navarathne-163b331a5/"
   cv: ""  # e.g., "papers/cv.pdf"
 
 # ============================================================

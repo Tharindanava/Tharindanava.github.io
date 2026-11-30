@@ -90,7 +90,7 @@ RSS grew out of hands-on work with wearable motion sensors. **Orbix** is a weara
 
 ### Status
 
-Paper coming soon.
+Paper under review at *IEEE Transactions on Instrumentation and Measurement*.
 
 ### Team and acknowledgements
 
@@ -101,7 +101,7 @@ Human walking data were collected with approval from the Ethics Review Committee
 ### Related work on wearable sensing
 
 - T. Samarasekera, P. Rathnayaka, S. Adhikari, **T. Navarathne**, M. Pandukabhaya, R. Godaliyadda, P. Ekanayake, C. Senanayake, V. Herath and A. Ratnayake, “A Synchronized Multi-IMU Wearable System for Tracking of Joint-Angles in Sports Motion Analysis With Reference-Based Validation and Dynamic Task Characterization,” arXiv:2607.26027, 2026. [arXiv](https://arxiv.org/abs/2607.26027)
-- M. S. Kulathunge, **T. Navarathne**, N. Meghapathirana, K. K. M. De Alwis, M. Rikas, R. Godaliyadda and M. P. Ekanayake, “Gait Coordination Analysis with Hilbert Transform Across Terrain Conditions Using IMU Wearable Technology.” Manuscript.
+- M. S. Kulathunge, **T. Navarathne**, N. Meghapathirana, K. K. M. De Alwis, M. Rikas, R. Godaliyadda and M. P. Ekanayake, “Gait Coordination Analysis with Hilbert Transform Across Terrain Conditions Using IMU Wearable Technology,” *2026 Moratuwa Engineering Research Conference (MERCon)*. [PDF]({{ '/papers/kulathunge2026gait.pdf' | relative_url }})
 
 ### Tags
 

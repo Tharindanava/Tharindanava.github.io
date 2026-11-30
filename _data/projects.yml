@@ -62,6 +62,6 @@
     sensor's readings, with applications in wearable gait analysis, sports
     biomechanics and robotics.
   thumb: 01_concept_rotations_and_tilted_sensor.png
-  status: "Paper coming soon"
+  status: "Under review at IEEE Transactions on Instrumentation and Measurement"
   years: "2025–2026"
   tags: [Wearable sensing, IMU, Signal processing, Robotics]

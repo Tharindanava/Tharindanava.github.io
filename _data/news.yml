@@ -2,6 +2,12 @@
 # The 3 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
 
+- date: 2026
+  headline: "Our paper on gait coordination analysis across terrains with IMU wearables was published at MERCon 2026."
+
+- date: 2026
+  headline: "RSS: Rotation Source Separation is under review at IEEE Transactions on Instrumentation and Measurement."
+
 - date: 28 July, 2026
   headline: "Our paper on a synchronized multi-IMU wearable system for sports motion analysis is now on arXiv."
 

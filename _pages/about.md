@@ -13,7 +13,8 @@ permalink: /about/
 <h2 class="pi-name">{{ site.name }}</h2>
 <p style="font-style: italic; color: var(--text-secondary);">{{ site.title }} · {{ site.institution }}</p>
 <div class="pi-links">
-{% if site.email %}<a href="mailto:{{ site.email }}" class="icon-link" title="Email" aria-label="Email">{% include icon.html name="envelope" %}</a>{% endif %}
+{% if site.email %}<a href="mailto:{{ site.email }}" class="icon-link" title="Email ({{ site.email }})" aria-label="Email">{% include icon.html name="envelope" %}</a>{% endif %}
+{% if site.email_work %}<a href="mailto:{{ site.email_work }}" class="icon-link" title="Work email ({{ site.email_work }})" aria-label="Work email">{% include icon.html name="envelope" %}</a>{% endif %}
 {% if site.links.cv and site.links.cv != "" %}<a href="{{ site.links.cv | prepend: '/' | relative_url }}" class="icon-link" title="CV" aria-label="CV">{% include icon.html name="cv" %}</a>{% endif %}
 {% if site.links.google_scholar and site.links.google_scholar != "" %}<a href="{{ site.links.google_scholar }}" class="icon-link" title="Google Scholar" aria-label="Google Scholar">{% include icon.html name="google-scholar" %}</a>{% endif %}
 {% if site.links.github and site.links.github != "" %}<a href="{{ site.links.github }}" class="icon-link" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a>{% endif %}
@@ -21,6 +22,7 @@ permalink: /about/
 {% if site.links.orcid and site.links.orcid != "" %}<a href="{{ site.links.orcid }}" class="icon-link" title="ORCID" aria-label="ORCID">{% include icon.html name="orcid" %}</a>{% endif %}
 </div>
 <p style="margin-top: var(--space-4);">I am an electrical and electronic engineer from Sri Lanka. I work with Farbe Technologies and the Department of Electrical and Electronic Engineering at the University of Peradeniya, on projects that combine sensing hardware, signal processing and machine learning.</p>
+{% if site.email %}<p style="margin-top: var(--space-2);"><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% if site.email_work %} · <a href="mailto:{{ site.email_work }}">{{ site.email_work }}</a> (work){% endif %}</p>{% endif %}
 </div>
 </div>
 </div>
