@@ -37,7 +37,7 @@ jobs:
         run: |
           if ! bundle exec jekyll build --strict_front_matter --trace > build.log 2>&1; then
             cat build.log
-            echo "::error title=Jekyll build failed::$(tail -n 40 build.log | tr -d '' | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            echo "::error title=Jekyll build failed::$(tail -n 40 build.log | tr -d '\r' | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             exit 1
           fi
           cat build.log
