@@ -1,0 +1,24 @@
+# News items shown on the home page sidebar.
+# The 3 most recent are shown; all appear on /allnews.
+# Each entry needs: date, headline
+
+- date: 28 July, 2026
+  headline: "Our paper on a synchronized multi-IMU wearable system for sports motion analysis is now on arXiv."
+
+- date: 24 July, 2026
+  headline: "Won the SLEMA Gold Award (1st place) for the Most Outstanding Undergraduate Energy Research 2026, for our agrivoltaic tea research."
+
+- date: 25 June, 2026
+  headline: "Received my B.Sc. Eng. (Hons) degree at the University of Peradeniya convocation."
+
+- date: 15 November, 2025
+  headline: "Awarded the Prof. E. F. Bartholomeusz Prize for the Engineering Mathematics project \"Light Sensing and Control of an Agro-voltaic Plant\"."
+
+- date: 19 August, 2025
+  headline: "Completed the B.Sc. Eng. (Hons) in Electrical and Electronic Engineering at the University of Peradeniya."
+
+- date: 1 July, 2025
+  headline: "Named Provincial Winner (Central Province), Best Innovative Product – University, at the SLASSCOM National Ingenuity Awards 2025."
+
+- date: 5 May, 2025
+  headline: "Took part in the International Conference on Climate Change and Agriculture in Tropical Latitudes (TIIKM), Colombo."

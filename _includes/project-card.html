@@ -1,0 +1,12 @@
+{% comment %} One project card. Usage: include project-card.html p=project {% endcomment %}
+{% assign p = include.p %}
+<a class="project-card" href="{{ '/projects/' | append: p.slug | append: '/' | relative_url }}">
+<div class="project-card-thumb"><img src="{{ '/images/projects/' | append: p.slug | append: '/' | append: p.thumb | relative_url }}" alt="" loading="lazy"></div>
+<div class="project-card-body">
+<h2 class="project-card-title">{{ p.title }}</h2>
+{% if p.status or p.years %}<p class="project-card-status">{% if p.years %}{{ p.years }}{% endif %}{% if p.years and p.status %} · {% endif %}{% if p.status %}{{ p.status }}{% endif %}</p>{% endif %}
+<p class="project-card-desc">{{ p.summary }}</p>
+{% if p.tags %}<div class="project-card-tags">{% for t in p.tags %}<span class="chip chip-muted">{{ t }}</span>{% endfor %}</div>{% endif %}
+<span class="project-card-more">Read more &rarr;</span>
+</div>
+</a>

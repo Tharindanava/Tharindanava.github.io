@@ -1,0 +1,8 @@
+{% comment %}
+  Tab bar linking every project (from _data/projects.yml).
+  Usage: include project-tabs.html current="tea-growth"   (current="all" on /projects/)
+{% endcomment %}
+<nav class="project-tabs" aria-label="Projects" markdown="0">
+<a href="{{ '/projects/' | relative_url }}" class="project-tab{% if include.current == 'all' %} active{% endif %}"{% if include.current == 'all' %} aria-current="page"{% endif %}>All projects</a>
+{% for p in site.data.projects %}<a href="{{ '/projects/' | append: p.slug | append: '/' | relative_url }}" class="project-tab{% if include.current == p.slug %} active{% endif %}"{% if include.current == p.slug %} aria-current="page"{% endif %}>{{ p.short }}</a>
+{% endfor %}</nav>

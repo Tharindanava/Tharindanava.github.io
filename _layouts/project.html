@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% comment %}
+  Project detail page. Front matter: title, slug (must match _data/projects.yml),
+  tagline, optional heading (h1 text, defaults to title).
+{% endcomment %}
+{% assign proj = site.data.projects | where: "slug", page.slug | first %}
+<div class="fade-in-section project-page">
+{% include project-tabs.html current=page.slug %}
+
+<header class="project-header">
+<p class="project-kicker"><a href="{{ '/projects/' | relative_url }}">Projects</a>{% if proj.years %} · {{ proj.years }}{% endif %}</p>
+<h1 class="project-title">{{ page.heading | default: page.title }}</h1>
+{% if page.tagline %}<p class="project-tagline">{{ page.tagline }}</p>{% endif %}
+<div class="project-header-meta">
+{% if proj.status %}<span class="project-status">{{ proj.status }}</span>{% endif %}
+{% for t in proj.tags %}<span class="chip chip-muted">{{ t }}</span>{% endfor %}
+</div>
+</header>
+
+<div class="project-body">
+{{ content }}
+</div>
+
+{% comment %} Previous / next project {% endcomment %}
+{% assign n = site.data.projects | size %}
+{% for p in site.data.projects %}{% if p.slug == page.slug %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = idx | minus: 1 %}{% if prev_i < 0 %}{% assign prev_i = n | minus: 1 %}{% endif %}
+{% assign next_i = idx | plus: 1 %}{% if next_i >= n %}{% assign next_i = 0 %}{% endif %}
+{% assign prev_p = site.data.projects[prev_i] %}{% assign next_p = site.data.projects[next_i] %}
+<nav class="project-pager" aria-label="More projects">
+<a class="project-pager-link" href="{{ '/projects/' | append: prev_p.slug | append: '/' | relative_url }}"><span class="project-pager-dir">&larr; Previous project</span><span class="project-pager-title">{{ prev_p.title }}</span></a>
+<a class="project-pager-link project-pager-next" href="{{ '/projects/' | append: next_p.slug | append: '/' | relative_url }}"><span class="project-pager-dir">Next project &rarr;</span><span class="project-pager-title">{{ next_p.title }}</span></a>
+</nav>
+</div>

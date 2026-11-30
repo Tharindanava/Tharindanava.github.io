@@ -1,0 +1,36 @@
+# Awards and honors, shown on the About page (newest first).
+# Each entry needs: name, year
+# Optional: org (awarding body), detail (one line, e.g. the project title)
+
+- name: "Gold Award (1st Place), Most Outstanding Undergraduate Energy Research"
+  year: 2026
+  org: "Sri Lanka Energy Managers Association (SLEMA)"
+  detail: "With B. A. B. Epakanda and T. D. Samarasekera, for agrivoltaic tea research"
+
+- name: "Prof. E. F. Bartholomeusz Prize for Engineering Mathematics Project"
+  year: 2025
+  org: "Peradeniya Engineering Faculty Alumni Association (PEFAA)"
+  detail: "Project: Light Sensing and Control of an Agro-voltaic Plant"
+
+- name: "Provincial Winner (Central Province), Best Innovative Product – University"
+  year: 2025
+  org: "SLASSCOM National Ingenuity Awards 2025"
+  detail: "AI-based Remote Monitoring and Information Extraction System for Controlled Agricultural Environments"
+
+- name: "1st Runner-Up, Brainstorm 2023"
+  year: 2023
+  org: "Sri Lanka's premier healthcare innovation competition (IEEE EMBS, University of Moratuwa)"
+  detail: "Team Ghosts"
+
+- name: "2nd Place, Healthcare Category, ACES Hackathon 2023"
+  year: 2023
+  org: "Association of Computer Engineering Students, University of Peradeniya"
+
+- name: "Finalist, IEEE Electronic Design Competition 2023"
+  year: 2023
+  org: "IEEE Sri Lanka Section"
+  detail: "Team Electric Shock, University of Peradeniya"
+
+- name: "Silver Medal, Sri Lankan Physics Olympiad 2019"
+  year: 2019
+  org: "Institute of Physics, Sri Lanka"

@@ -1,0 +1,12 @@
+{% comment %}
+  Video with caption.
+  Usage: include video.html src="/images/x.mp4" poster="/images/x.jpg" label="..." caption="..."
+  Options: webm="/images/x.webm", loop=true (autoplay muted loop, like a GIF); otherwise shows controls.
+{% endcomment %}
+<figure class="project-figure project-figure-video" markdown="0">
+<video {% if include.loop %}autoplay muted loop playsinline{% else %}controls preload="metadata"{% endif %} poster="{{ include.poster | relative_url }}" aria-label="{{ include.label | escape }}">
+{% if include.webm %}<source src="{{ include.webm | relative_url }}" type="video/webm">{% endif %}
+<source src="{{ include.src | relative_url }}" type="video/mp4">
+</video>
+{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

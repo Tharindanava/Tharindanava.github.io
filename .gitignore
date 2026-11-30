@@ -1,0 +1,24 @@
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+_config_pages.yml
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Raw source material (kept locally, not published). It contains
+# full-size originals (one video is ~870 MB, above GitHub's 100 MB limit),
+# unpublished manuscripts and personal documents. Web-ready copies of what
+# the site uses live in images/projects/ and papers/.
+Personal_Website_Material/
+
+.worktrees/

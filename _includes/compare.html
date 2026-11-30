@@ -1,0 +1,15 @@
+{% comment %}
+  Before/after image slider (same-size images). The range input drives the
+  split (assets/js/site.js); without JavaScript both images remain visible.
+  Usage: include compare.html before="/a.png" after="/b.png" before_label="Low-res" after_label="Ours" before_alt="..." after_alt="..." caption="..."
+{% endcomment %}
+<figure class="project-figure compare-figure" markdown="0">
+<div class="compare" style="--pos: 50%;">
+<img class="compare-after" src="{{ include.after | relative_url }}" alt="{{ include.after_alt | escape }}" loading="lazy">
+<img class="compare-before" src="{{ include.before | relative_url }}" alt="{{ include.before_alt | escape }}" loading="lazy">
+<span class="compare-label compare-label-before">{{ include.before_label }}</span>
+<span class="compare-label compare-label-after">{{ include.after_label }}</span>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare {{ include.before_label }} and {{ include.after_label }}">
+</div>
+{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

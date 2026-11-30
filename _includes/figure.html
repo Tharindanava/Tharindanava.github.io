@@ -1,0 +1,9 @@
+{% comment %}
+  Figure with caption.
+  Usage: include figure.html src="/images/x.png" alt="..." caption="..."
+  Options: style="photo" (no white card; use for photographs), credit="..."
+{% endcomment %}
+<figure class="project-figure{% if include.style %} project-figure-{{ include.style }}{% endif %}" markdown="0">
+<a class="project-figure-img" href="{{ include.src | relative_url }}"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy"></a>
+{% if include.caption %}<figcaption>{{ include.caption }}{% if include.credit %} <span class="project-figure-credit">{{ include.credit }}</span>{% endif %}</figcaption>{% endif %}
+</figure>
